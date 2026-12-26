@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Checkout - Toko Bangunan</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-halaman="checkout">
+  <div class="topbar">
+    <span>Pengiriman cepat area lokal &middot; Kualitas material terjamin</span>
+  </div>
+
+  <header>
+    <a class="merek" href="index.html">Toko Bangunan</a>
+    <nav id="menu"></nav>
+  </header>
+
+  <main>
+    <div class="page-head">
+      <div>
+        <a class="link-kembali" href="keranjang.html">&larr; Kembali ke keranjang</a>
+        <h1>Checkout</h1>
+      </div>
+      <ol class="stepper" aria-label="Tahap belanja">
+        <li class="selesai">1. Keranjang</li>
+        <li class="aktif">2. Checkout</li>
+        <li>3. Pesanan</li>
+      </ol>
+    </div>
+
+    <form id="checkout" class="checkout-layout">
+      <div class="checkout-kiri">
+        <section class="panel">
+          <h2>Metode Pengambilan</h2>
+          <div class="pilihan-grup">
+            <label class="pilihan-radio">
+              <input type="radio" name="metode_ambil" value="ambil" checked>
+              <span class="pilihan-teks">
+                <strong>Ambil di toko</strong>
+                <small>Tanpa ongkos kirim, ambil langsung setelah pesanan siap</small>
+              </span>
+            </label>
+            <label class="pilihan-radio">
+              <input type="radio" name="metode_ambil" value="antar">
+              <span class="pilihan-teks">
+                <strong>Diantar ke lokasi</strong>
+                <small>Pengiriman armada toko sesuai tarif wilayah</small>
+              </span>
+            </label>
+          </div>
+
+          <fieldset id="antar" hidden>
+            <label class="field">
+              <span>Wilayah pengiriman</span>
+              <select name="shipping_rate_id">
+                <option value="">Pilih wilayah</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>Alamat lengkap</span>
+              <textarea name="alamat" rows="3" maxlength="500" placeholder="Nama jalan, nomor rumah/proyek, patokan lokasi"></textarea>
+            </label>
+          </fieldset>
+        </section>
+
+        <section class="panel">
+          <h2>Pembayaran</h2>
+          <div class="info-bayar">
+            <strong>Bayar di tempat (COD / Tunai)</strong>
+            <span>Pembayaran dilakukan saat barang diterima atau diambil di toko.</span>
+          </div>
+        </section>
+      </div>
+
+      <aside class="panel-ringkas checkout-kanan">
+        <h2>Ringkasan Pesanan</h2>
+        <ul id="ringkasan"></ul>
+        <p class="baris-ringkas">Ongkos kirim <span id="ongkir">-</span></p>
+        <p class="total">Total <span id="total">-</span></p>
+        <p id="pesan" role="status"></p>
+        <button disabled>Konfirmasi Pesanan</button>
+      </aside>
+    </form>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div>
+        <div class="footer-brand">Toko Bangunan</div>
+        <p>Penyedia material dan perkakas bangunan tepercaya untuk kebutuhan rumah hingga proyek.</p>
+      </div>
+      <div>
+        <h4>Navigasi</h4>
+        <a href="index.html">Katalog</a>
+        <a href="keranjang.html">Keranjang</a>
+        <a href="pesanan.html">Pesanan Saya</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      &copy; 2026 Toko Bangunan. Seluruh hak cipta dilindungi.
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

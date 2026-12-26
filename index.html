@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Katalog - Toko Bangunan</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-halaman="katalog">
+  <!-- Top Bar pengumuman tipis -->
+  <div class="topbar">
+    <span>Pengiriman cepat area lokal &middot; Kualitas material terjamin</span>
+  </div>
+
+  <header>
+    <a class="merek" href="index.html">Toko Bangunan</a>
+    <nav id="menu"></nav>
+  </header>
+
+  <!-- Hero Banner Editorial -->
+  <section class="hero">
+    <div class="hero-inner">
+      <p class="hero-kicker">Katalog Material &amp; Perkakas</p>
+      <h1>Material Kokoh.<br>Untuk Setiap Proyek.</h1>
+      <p class="hero-sub">Temukan semen, cat, perkakas, dan perlengkapan bangunan pilihan dengan harga transparan dan stok terukur.</p>
+      <a class="hero-btn" href="#katalog">Lihat Katalog &rarr;</a>
+    </div>
+    <div class="hero-features">
+      <div><strong>Stok Terverifikasi</strong><span>Update ketersediaan langsung</span></div>
+      <div><strong>Harga Transparan</strong><span>Tanpa biaya tersembunyi</span></div>
+      <div><strong>Siap Kirim</strong><span>Melayani eceran &amp; proyek</span></div>
+    </div>
+  </section>
+
+  <main id="katalog">
+    <div class="section-head">
+      <h2>Semua Produk</h2>
+    </div>
+
+    <form id="filter">
+      <input type="search" name="cari" placeholder="Cari barang..." aria-label="Cari barang">
+      <select name="kategori" aria-label="Kategori"><option value="">Semua kategori</option></select>
+      <select name="urut" aria-label="Urutan">
+        <option value="terbaru">Terbaru</option>
+        <option value="termurah">Harga termurah</option>
+        <option value="termahal">Harga termahal</option>
+      </select>
+      <button>Cari</button>
+    </form>
+
+    <p id="pesan" role="status"></p>
+    <section id="daftar" class="grid"></section>
+
+    <div class="halaman">
+      <button id="sebelum" type="button">Sebelumnya</button>
+      <span id="posisi"></span>
+      <button id="sesudah" type="button">Berikutnya</button>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div>
+        <div class="footer-brand">Toko Bangunan</div>
+        <p>Penyedia material dan perkakas bangunan tepercaya untuk kebutuhan rumah hingga proyek.</p>
+      </div>
+      <div>
+        <h4>Navigasi</h4>
+        <a href="index.html">Katalog</a>
+        <a href="login.html">Masuk</a>
+        <a href="register.html">Daftar Akun</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      &copy; 2026 Toko Bangunan. Seluruh hak cipta dilindungi.
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
