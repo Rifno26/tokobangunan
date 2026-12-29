@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pengiriman &amp; Tarif Ongkir &mdash; BangunMart</title>
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/profile.css">
+</head>
+<body data-page="pengiriman">
+
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">BM</span>
+        <span>BangunMart</span>
+      </a>
+      <nav class="nav-links" aria-label="Navigasi utama">
+        <a class="nav-link" href="index.html">Beranda</a>
+        <a class="nav-link" href="katalog.html">Katalog</a>
+        <a class="nav-link active" href="pengiriman.html">Pengiriman</a>
+        <a class="nav-link" href="pesanan.html" id="navOrdersLink">Pesanan</a>
+        <a class="nav-link" href="admin.html" id="navAdminLink" style="display:none;">Panel Admin</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="cart-link" href="keranjang.html" aria-label="Keranjang belanja">
+          <span>Keranjang</span>
+          <span class="cart-badge" id="navCartCount">0</span>
+        </a>
+        <span id="navAuthDesktop" class="desktop-only" style="display:inline-flex;gap:8px;align-items:center;">
+          <a class="btn btn-sm btn-outline-light" href="login.html">Masuk</a>
+          <a class="btn btn-sm btn-primary" href="register.html">Daftar</a>
+        </span>
+        <button class="hamburger" id="hamburgerBtn" type="button" aria-label="Buka menu navigasi" aria-expanded="false">&#9776;</button>
+      </div>
+    </div>
+    <div class="mobile-drawer" id="mobileDrawer">
+      <a href="index.html">Beranda</a>
+      <a href="katalog.html">Katalog</a>
+      <a href="pengiriman.html">Pengiriman &amp; Ongkir</a>
+      <a href="keranjang.html">Keranjang</a>
+      <a href="pesanan.html">Pesanan Saya</a>
+      <a href="admin.html" id="mobileAdminLink" style="display:none;">Panel Admin</a>
+      <div id="mobileAuthLinks" style="display:flex;flex-direction:column;">
+        <a href="login.html">Masuk</a>
+        <a href="register.html">Daftar Akun</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="page-header">
+    <div class="container">
+      <div class="breadcrumb"><a href="index.html">Beranda</a><span>/</span><span>Pengiriman &amp; Ongkir</span></div>
+      <h1>Info Pengiriman &amp; Ambil di Toko</h1>
+      <p>Daftar tarif ongkir aktif dimuat langsung dari tabel <code>shipping_rates</code> pada database MySQL.</p>
+    </div>
+  </section>
+
+  <main class="section">
+    <div class="container">
+      <div class="shipping-grid">
+        <div class="card info-panel">
+          <h3>Ambil di Toko (PICKUP)</h3>
+          <p>Gratis biaya kirim (Rp 0). Pesanan disiapkan setelah dikonfirmasi admin. Saat status berubah menjadi <strong>READY_FOR_PICKUP</strong>, Anda dapat langsung mengambil barang dengan menunjukkan kode pesanan.</p>
+        </div>
+        <div class="card info-panel">
+          <h3>Kirim ke Alamat (DELIVERY)</h3>
+          <p>Ongkos kirim dihitung otomatis oleh server berdasarkan area tujuan yang Anda pilih saat checkout. Jika subtotal memenuhi batas minimal gratis ongkir area tersebut, biaya kirim otomatis menjadi Rp 0.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-body">
+          <h2 class="section-title mb-2" style="font-size:1.25rem;">Daftar Area &amp; Tarif Ongkir Aktif</h2>
+          <div id="shippingRatesTableWrap">
+            <div class="loading-box"><span class="loader"></span><span>Memuat tarif ongkir...</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>BangunMart</h4>
+          <p style="font-size:0.88rem;max-width:340px;color:rgba(252,251,248,0.72);">
+            Platform belanja material dan kebutuhan konstruksi terintegrasi langsung dengan stok toko, tarif ongkir area, dan pelacakan pesanan real-time.
+          </p>
+        </div>
+        <div>
+          <h4>Menu Toko</h4>
+          <ul>
+            <li><a href="katalog.html">Katalog Material</a></li>
+            <li><a href="pengiriman.html">Info Pickup &amp; Tarif Ongkir</a></li>
+            <li><a href="keranjang.html">Keranjang Belanja</a></li>
+            <li><a href="pesanan.html">Riwayat Pesanan</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Akun</h4>
+          <ul>
+            <li><a href="login.html">Masuk</a></li>
+            <li><a href="register.html">Daftar Pelanggan</a></li>
+            <li><a href="profil.html">Profil Saya</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 BangunMart. Seluruh data berasal langsung dari database MySQL.</span>
+        <span>Backend Spring Boot :8081 &middot; PHP Proxy API</span>
+      </div>
+    </div>
+  </footer>
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/storefront.js"></script>
+</body>
+</html>

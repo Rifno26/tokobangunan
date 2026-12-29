@@ -1,81 +1,174 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Katalog - Toko Bangunan</title>
-  <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BangunMart &mdash; Toko Bahan Bangunan Terintegrasi</title>
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/home.css">
 </head>
-<body data-halaman="katalog">
-  <!-- Top Bar pengumuman tipis -->
-  <div class="topbar">
-    <span>Pengiriman cepat area lokal &middot; Kualitas material terjamin</span>
-  </div>
+<body data-page="home">
 
-  <header>
-    <a class="merek" href="index.html">Toko Bangunan</a>
-    <nav id="menu"></nav>
-  </header>
-
-  <!-- Hero Banner Editorial -->
-  <section class="hero">
-    <div class="hero-inner">
-      <p class="hero-kicker">Katalog Material &amp; Perkakas</p>
-      <h1>Material Kokoh.<br>Untuk Setiap Proyek.</h1>
-      <p class="hero-sub">Temukan semen, cat, perkakas, dan perlengkapan bangunan pilihan dengan harga transparan dan stok terukur.</p>
-      <a class="hero-btn" href="#katalog">Lihat Katalog &rarr;</a>
-    </div>
-    <div class="hero-features">
-      <div><strong>Stok Terverifikasi</strong><span>Update ketersediaan langsung</span></div>
-      <div><strong>Harga Transparan</strong><span>Tanpa biaya tersembunyi</span></div>
-      <div><strong>Siap Kirim</strong><span>Melayani eceran &amp; proyek</span></div>
-    </div>
-  </section>
-
-  <main id="katalog">
-    <div class="section-head">
-      <h2>Semua Produk</h2>
-    </div>
-
-    <form id="filter">
-      <input type="search" name="cari" placeholder="Cari barang..." aria-label="Cari barang">
-      <select name="kategori" aria-label="Kategori"><option value="">Semua kategori</option></select>
-      <select name="urut" aria-label="Urutan">
-        <option value="terbaru">Terbaru</option>
-        <option value="termurah">Harga termurah</option>
-        <option value="termahal">Harga termahal</option>
-      </select>
-      <button>Cari</button>
-    </form>
-
-    <p id="pesan" role="status"></p>
-    <section id="daftar" class="grid"></section>
-
-    <div class="halaman">
-      <button id="sebelum" type="button">Sebelumnya</button>
-      <span id="posisi"></span>
-      <button id="sesudah" type="button">Berikutnya</button>
-    </div>
-  </main>
-
-  <footer class="footer">
-    <div class="footer-inner">
-      <div>
-        <div class="footer-brand">Toko Bangunan</div>
-        <p>Penyedia material dan perkakas bangunan tepercaya untuk kebutuhan rumah hingga proyek.</p>
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">BM</span>
+        <span>BangunMart</span>
+      </a>
+      <nav class="nav-links" aria-label="Navigasi utama">
+        <a class="nav-link active" href="index.html">Beranda</a>
+        <a class="nav-link" href="katalog.html">Katalog</a>
+        <a class="nav-link" href="pengiriman.html">Pengiriman</a>
+        <a class="nav-link" href="pesanan.html" id="navOrdersLink">Pesanan</a>
+        <a class="nav-link" href="admin.html" id="navAdminLink" style="display:none;">Panel Admin</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="cart-link" href="keranjang.html" aria-label="Keranjang belanja">
+          <span>Keranjang</span>
+          <span class="cart-badge" id="navCartCount">0</span>
+        </a>
+        <span id="navAuthDesktop" class="desktop-only" style="display:inline-flex;gap:8px;align-items:center;">
+          <a class="btn btn-sm btn-outline-light" href="login.html">Masuk</a>
+          <a class="btn btn-sm btn-primary" href="register.html">Daftar</a>
+        </span>
+        <button class="hamburger" id="hamburgerBtn" type="button" aria-label="Buka menu navigasi" aria-expanded="false">&#9776;</button>
       </div>
-      <div>
-        <h4>Navigasi</h4>
-        <a href="index.html">Katalog</a>
+    </div>
+    <div class="mobile-drawer" id="mobileDrawer">
+      <a href="index.html">Beranda</a>
+      <a href="katalog.html">Katalog</a>
+      <a href="pengiriman.html">Pengiriman &amp; Ongkir</a>
+      <a href="keranjang.html">Keranjang</a>
+      <a href="pesanan.html">Pesanan Saya</a>
+      <a href="admin.html" id="mobileAdminLink" style="display:none;">Panel Admin</a>
+      <div id="mobileAuthLinks" style="display:flex;flex-direction:column;">
         <a href="login.html">Masuk</a>
         <a href="register.html">Daftar Akun</a>
       </div>
     </div>
-    <div class="footer-bottom">
-      &copy; 2026 Toko Bangunan. Seluruh hak cipta dilindungi.
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="hero-eyebrow">Material Konstruksi &bull; Stok Real-Time</span>
+          <h1>Kebutuhan Bangunan Lengkap, Siap Ambil atau Antar ke Lokasi.</h1>
+          <p>
+            Pesan semen, besi, cat, keramik, hingga perkakas langsung dari stok aktif BangunMart dengan pilihan ambil di toko (PICKUP) atau pengiriman (DELIVERY) sesuai tarif area.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-lg btn-primary" href="katalog.html">Jelajahi Katalog</a>
+            <a class="btn btn-lg btn-outline-light" href="pengiriman.html">Cek Tarif Ongkir</a>
+          </div>
+        </div>
+        <aside class="hero-panel" aria-label="Ringkasan ketersediaan data">
+          <div class="hero-stat">
+            <span>Kategori Aktif</span>
+            <strong id="homeStatCategories">-</strong>
+          </div>
+          <div class="hero-stat">
+            <span>Produk Tersedia</span>
+            <strong id="homeStatProducts">-</strong>
+          </div>
+          <div class="hero-stat">
+            <span>Area Pengiriman Aktif</span>
+            <strong id="homeStatRates">-</strong>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="feature-strip">
+          <div class="feature-item">
+            <h3>Stok &amp; Harga Real-Time</h3>
+            <p>Seluruh katalog, ketersediaan stok, dan mutasi barang tersinkron langsung ke database MySQL tanpa data statis.</p>
+          </div>
+          <div class="feature-item">
+            <h3>Pickup atau Delivery</h3>
+            <p>Pilih ambil sendiri di toko (gratis ongkir) atau antar ke alamat proyek dengan kalkulasi otomatis dari tarif area.</p>
+          </div>
+          <div class="feature-item">
+            <h3>Pelacakan Status Ketat</h3>
+            <p>Setiap pesanan melewati validasi transisi status mulai dari konfirmasi, proses, siap diambil/dikirim, hingga selesai.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:12px;">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Kategori Material</h2>
+            <p class="section-subtitle">Pilih kategori untuk menyaring kebutuhan proyek Anda.</p>
+          </div>
+          <a class="btn btn-outline btn-sm" href="katalog.html">Lihat Semua Produk</a>
+        </div>
+        <div id="homeCategories" class="category-grid">
+          <div class="loading-box"><span class="loader"></span><span>Memuat kategori...</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:8px;">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Produk Terbaru</h2>
+            <p class="section-subtitle">Material yang baru saja ditambahkan ke inventaris toko.</p>
+          </div>
+          <a class="btn btn-navy btn-sm" href="katalog.html">Buka Katalog Lengkap</a>
+        </div>
+        <div id="homeProducts" class="product-grid">
+          <div class="loading-box"><span class="loader"></span><span>Memuat produk...</span></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>BangunMart</h4>
+          <p style="font-size:0.88rem;max-width:340px;color:rgba(252,251,248,0.72);">
+            Platform belanja material dan kebutuhan konstruksi terintegrasi langsung dengan stok toko, tarif ongkir area, dan pelacakan pesanan real-time.
+          </p>
+        </div>
+        <div>
+          <h4>Menu Toko</h4>
+          <ul>
+            <li><a href="katalog.html">Katalog Material</a></li>
+            <li><a href="pengiriman.html">Info Pickup &amp; Tarif Ongkir</a></li>
+            <li><a href="keranjang.html">Keranjang Belanja</a></li>
+            <li><a href="pesanan.html">Riwayat Pesanan</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Akun</h4>
+          <ul>
+            <li><a href="login.html">Masuk</a></li>
+            <li><a href="register.html">Daftar Pelanggan</a></li>
+            <li><a href="profil.html">Profil Saya</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 BangunMart. Seluruh data berasal langsung dari database MySQL.</span>
+        <span>Backend Spring Boot :8081 &middot; PHP Proxy API</span>
+      </div>
     </div>
   </footer>
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
 
-  <script src="app.js"></script>
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/storefront.js"></script>
 </body>
 </html>

@@ -1,0 +1,221 @@
+.navbar {
+  background: var(--navy-900);
+  color: var(--cream-50);
+  position: sticky;
+  top: 0;
+  z-index: 500;
+  border-bottom: 3px solid var(--terracotta-500);
+}
+
+.navbar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  height: 66px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--cream-50);
+  font-weight: 800;
+  font-size: 1.15rem;
+  letter-spacing: -0.02em;
+}
+
+.brand:hover {
+  color: var(--cream-50);
+}
+
+.brand-mark {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  background: var(--terracotta-500);
+  color: #FFFFFF;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  font-size: 0.95rem;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.nav-link {
+  color: rgba(252, 251, 248, 0.85);
+  font-size: 0.92rem;
+  font-weight: 500;
+  padding: 6px 2px;
+  border-bottom: 2px solid transparent;
+}
+
+.nav-link:hover, .nav-link.active {
+  color: #FFFFFF;
+  border-bottom-color: var(--terracotta-500);
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.cart-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--cream-50);
+  background: var(--navy-800);
+  border: 1px solid rgba(252, 251, 248, 0.16);
+  padding: 7px 12px;
+  border-radius: var(--radius-sm);
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.cart-link:hover {
+  background: var(--navy-700);
+  color: #FFFFFF;
+}
+
+.cart-badge {
+  background: var(--terracotta-500);
+  color: #FFFFFF;
+  font-size: 0.72rem;
+  font-weight: 700;
+  min-width: 19px;
+  height: 19px;
+  padding: 0 5px;
+  border-radius: var(--radius-full);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hamburger {
+  display: none;
+  background: transparent;
+  border: 1px solid rgba(252, 251, 248, 0.3);
+  color: var(--cream-50);
+  border-radius: var(--radius-sm);
+  padding: 6px 10px;
+  font-size: 1.15rem;
+  cursor: pointer;
+}
+
+.mobile-drawer {
+  display: none;
+  background: var(--navy-950);
+  border-top: 1px solid rgba(252, 251, 248, 0.12);
+  padding: 14px 20px 18px;
+}
+
+.mobile-drawer.open {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.mobile-drawer a, .mobile-drawer button {
+  color: var(--cream-50);
+  text-align: left;
+  background: none;
+  border: none;
+  padding: 8px 0;
+  font-size: 0.95rem;
+  cursor: pointer;
+  border-bottom: 1px solid rgba(252, 251, 248, 0.08);
+}
+
+@media (max-width: 860px) {
+  .nav-links, .nav-actions .desktop-only { display: none; }
+  .hamburger { display: inline-flex; align-items: center; justify-content: center; }
+}
+
+/* Page header strip */
+.page-header {
+  background: var(--navy-900);
+  color: var(--cream-50);
+  padding: 28px 0;
+  border-bottom: 1px solid var(--navy-700);
+}
+
+.page-header h1 {
+  color: var(--cream-50);
+  font-size: clamp(1.45rem, 2.5vw, 1.95rem);
+}
+
+.page-header p {
+  color: rgba(252, 251, 248, 0.78);
+  margin-top: 6px;
+  font-size: 0.95rem;
+}
+
+.breadcrumb {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-size: 0.84rem;
+  color: rgba(252, 251, 248, 0.65);
+  margin-bottom: 8px;
+}
+
+.breadcrumb a { color: rgba(252, 251, 248, 0.82); }
+.breadcrumb a:hover { color: #FFFFFF; }
+
+/* Footer */
+.footer {
+  background: var(--navy-950);
+  color: rgba(252, 251, 248, 0.8);
+  padding: 36px 0 24px;
+  margin-top: 48px;
+  border-top: 3px solid var(--terracotta-500);
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr;
+  gap: 28px;
+}
+
+.footer h4 {
+  color: var(--cream-50);
+  font-size: 0.96rem;
+  margin-bottom: 12px;
+}
+
+.footer ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 0.88rem;
+}
+
+.footer a { color: rgba(252, 251, 248, 0.75); }
+.footer a:hover { color: var(--terracotta-100); }
+
+.footer-bottom {
+  margin-top: 28px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(252, 251, 248, 0.12);
+  font-size: 0.82rem;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  color: rgba(252, 251, 248, 0.6);
+}
+
+@media (max-width: 720px) {
+  .footer-grid { grid-template-columns: 1fr; }
+}

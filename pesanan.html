@@ -1,57 +1,107 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Pesanan Saya - Toko Bangunan</title>
-  <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pesanan Saya &mdash; BangunMart</title>
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/orders.css">
 </head>
-<body data-halaman="pesanan">
-  <div class="topbar">
-    <span>Pengiriman cepat area lokal &middot; Kualitas material terjamin</span>
-  </div>
+<body data-page="pesanan">
 
-  <header>
-    <a class="merek" href="index.html">Toko Bangunan</a>
-    <nav id="menu"></nav>
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">BM</span>
+        <span>BangunMart</span>
+      </a>
+      <nav class="nav-links" aria-label="Navigasi utama">
+        <a class="nav-link" href="index.html">Beranda</a>
+        <a class="nav-link" href="katalog.html">Katalog</a>
+        <a class="nav-link" href="pengiriman.html">Pengiriman</a>
+        <a class="nav-link active" href="pesanan.html" id="navOrdersLink">Pesanan</a>
+        <a class="nav-link" href="admin.html" id="navAdminLink" style="display:none;">Panel Admin</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="cart-link" href="keranjang.html" aria-label="Keranjang belanja">
+          <span>Keranjang</span>
+          <span class="cart-badge" id="navCartCount">0</span>
+        </a>
+        <span id="navAuthDesktop" class="desktop-only" style="display:inline-flex;gap:8px;align-items:center;">
+          <a class="btn btn-sm btn-outline-light" href="login.html">Masuk</a>
+          <a class="btn btn-sm btn-primary" href="register.html">Daftar</a>
+        </span>
+        <button class="hamburger" id="hamburgerBtn" type="button" aria-label="Buka menu navigasi" aria-expanded="false">&#9776;</button>
+      </div>
+    </div>
+    <div class="mobile-drawer" id="mobileDrawer">
+      <a href="index.html">Beranda</a>
+      <a href="katalog.html">Katalog</a>
+      <a href="pengiriman.html">Pengiriman &amp; Ongkir</a>
+      <a href="keranjang.html">Keranjang</a>
+      <a href="pesanan.html">Pesanan Saya</a>
+      <a href="admin.html" id="mobileAdminLink" style="display:none;">Panel Admin</a>
+      <div id="mobileAuthLinks" style="display:flex;flex-direction:column;">
+        <a href="login.html">Masuk</a>
+        <a href="register.html">Daftar Akun</a>
+      </div>
+    </div>
   </header>
 
-  <main>
-    <div class="page-head">
-      <div>
-        <a class="link-kembali" href="index.html">&larr; Kembali ke katalog</a>
-        <h1>Pesanan Saya</h1>
-        <p class="page-sub">Pantau status dan riwayat pembelian material Anda.</p>
-      </div>
-      <ol class="stepper" aria-label="Tahap belanja">
-        <li class="selesai">1. Keranjang</li>
-        <li class="selesai">2. Checkout</li>
-        <li class="aktif">3. Pesanan</li>
-      </ol>
+  <section class="page-header">
+    <div class="container">
+      <div class="breadcrumb"><a href="index.html">Beranda</a><span>/</span><span>Pesanan Saya</span></div>
+      <h1>Riwayat Pesanan</h1>
+      <p>Pantau status pesanan Anda dari konfirmasi hingga selesai atau ambil di toko.</p>
     </div>
+  </section>
 
-    <p id="pesan" role="status"></p>
-    <section id="riwayat" class="daftar-riwayat"></section>
+  <main class="section">
+    <div class="container" id="ordersContainer">
+      <div class="loading-box"><span class="loader"></span><span>Memuat riwayat pesanan...</span></div>
+    </div>
   </main>
 
   <footer class="footer">
-    <div class="footer-inner">
-      <div>
-        <div class="footer-brand">Toko Bangunan</div>
-        <p>Penyedia material dan perkakas bangunan tepercaya untuk kebutuhan rumah hingga proyek.</p>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>BangunMart</h4>
+          <p style="font-size:0.88rem;max-width:340px;color:rgba(252,251,248,0.72);">
+            Platform belanja material dan kebutuhan konstruksi terintegrasi langsung dengan stok toko, tarif ongkir area, dan pelacakan pesanan real-time.
+          </p>
+        </div>
+        <div>
+          <h4>Menu Toko</h4>
+          <ul>
+            <li><a href="katalog.html">Katalog Material</a></li>
+            <li><a href="pengiriman.html">Info Pickup &amp; Tarif Ongkir</a></li>
+            <li><a href="keranjang.html">Keranjang Belanja</a></li>
+            <li><a href="pesanan.html">Riwayat Pesanan</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Akun</h4>
+          <ul>
+            <li><a href="login.html">Masuk</a></li>
+            <li><a href="register.html">Daftar Pelanggan</a></li>
+            <li><a href="profil.html">Profil Saya</a></li>
+          </ul>
+        </div>
       </div>
-      <div>
-        <h4>Navigasi</h4>
-        <a href="index.html">Katalog</a>
-        <a href="keranjang.html">Keranjang</a>
-        <a href="pesanan.html">Pesanan Saya</a>
+      <div class="footer-bottom">
+        <span>&copy; 2026 BangunMart. Seluruh data berasal langsung dari database MySQL.</span>
+        <span>Backend Spring Boot :8081 &middot; PHP Proxy API</span>
       </div>
-    </div>
-    <div class="footer-bottom">
-      &copy; 2026 Toko Bangunan. Seluruh hak cipta dilindungi.
     </div>
   </footer>
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
 
-  <script src="app.js"></script>
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/transaction.js"></script>
 </body>
 </html>

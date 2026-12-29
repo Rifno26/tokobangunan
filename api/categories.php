@@ -1,8 +1,6 @@
 <?php
-require __DIR__ . '/helper.php';
+declare(strict_types=1);
+require_once __DIR__ . '/config.php';
 
-[$kode, $hasil] = panggil_java('/internal/categories', null, 'GET');
-if ($kode !== 200) {
-    kirim(502, ['pesan' => 'Gagal mengambil kategori.']);
-}
-kirim(200, $hasil);
+bm_require_method(['GET']);
+bm_proxy_passthrough('GET', '/api/categories', null, null, false);

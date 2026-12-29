@@ -1,107 +1,107 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Checkout - Toko Bangunan</title>
-  <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout Pesanan &mdash; BangunMart</title>
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/cart-checkout.css">
 </head>
-<body data-halaman="checkout">
-  <div class="topbar">
-    <span>Pengiriman cepat area lokal &middot; Kualitas material terjamin</span>
-  </div>
+<body data-page="checkout">
 
-  <header>
-    <a class="merek" href="index.html">Toko Bangunan</a>
-    <nav id="menu"></nav>
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">BM</span>
+        <span>BangunMart</span>
+      </a>
+      <nav class="nav-links" aria-label="Navigasi utama">
+        <a class="nav-link" href="index.html">Beranda</a>
+        <a class="nav-link" href="katalog.html">Katalog</a>
+        <a class="nav-link" href="pengiriman.html">Pengiriman</a>
+        <a class="nav-link" href="pesanan.html" id="navOrdersLink">Pesanan</a>
+        <a class="nav-link" href="admin.html" id="navAdminLink" style="display:none;">Panel Admin</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="cart-link" href="keranjang.html" aria-label="Keranjang belanja">
+          <span>Keranjang</span>
+          <span class="cart-badge" id="navCartCount">0</span>
+        </a>
+        <span id="navAuthDesktop" class="desktop-only" style="display:inline-flex;gap:8px;align-items:center;">
+          <a class="btn btn-sm btn-outline-light" href="login.html">Masuk</a>
+          <a class="btn btn-sm btn-primary" href="register.html">Daftar</a>
+        </span>
+        <button class="hamburger" id="hamburgerBtn" type="button" aria-label="Buka menu navigasi" aria-expanded="false">&#9776;</button>
+      </div>
+    </div>
+    <div class="mobile-drawer" id="mobileDrawer">
+      <a href="index.html">Beranda</a>
+      <a href="katalog.html">Katalog</a>
+      <a href="pengiriman.html">Pengiriman &amp; Ongkir</a>
+      <a href="keranjang.html">Keranjang</a>
+      <a href="pesanan.html">Pesanan Saya</a>
+      <a href="admin.html" id="mobileAdminLink" style="display:none;">Panel Admin</a>
+      <div id="mobileAuthLinks" style="display:flex;flex-direction:column;">
+        <a href="login.html">Masuk</a>
+        <a href="register.html">Daftar Akun</a>
+      </div>
+    </div>
   </header>
 
-  <main>
-    <div class="page-head">
-      <div>
-        <a class="link-kembali" href="keranjang.html">&larr; Kembali ke keranjang</a>
-        <h1>Checkout</h1>
-      </div>
-      <ol class="stepper" aria-label="Tahap belanja">
-        <li class="selesai">1. Keranjang</li>
-        <li class="aktif">2. Checkout</li>
-        <li>3. Pesanan</li>
-      </ol>
+  <section class="page-header">
+    <div class="container">
+      <div class="breadcrumb"><a href="index.html">Beranda</a><span>/</span><a href="keranjang.html">Keranjang</a><span>/</span><span>Checkout</span></div>
+      <h1>Checkout Pesanan</h1>
+      <p>Pilih ambil di toko (PICKUP) atau kirim ke lokasi (DELIVERY). Ongkir dihitung otomatis oleh backend dari tabel shipping_rates.</p>
     </div>
+  </section>
 
-    <form id="checkout" class="checkout-layout">
-      <div class="checkout-kiri">
-        <section class="panel">
-          <h2>Metode Pengambilan</h2>
-          <div class="pilihan-grup">
-            <label class="pilihan-radio">
-              <input type="radio" name="metode_ambil" value="ambil" checked>
-              <span class="pilihan-teks">
-                <strong>Ambil di toko</strong>
-                <small>Tanpa ongkos kirim, ambil langsung setelah pesanan siap</small>
-              </span>
-            </label>
-            <label class="pilihan-radio">
-              <input type="radio" name="metode_ambil" value="antar">
-              <span class="pilihan-teks">
-                <strong>Diantar ke lokasi</strong>
-                <small>Pengiriman armada toko sesuai tarif wilayah</small>
-              </span>
-            </label>
-          </div>
-
-          <fieldset id="antar" hidden>
-            <label class="field">
-              <span>Wilayah pengiriman</span>
-              <select name="shipping_rate_id">
-                <option value="">Pilih wilayah</option>
-              </select>
-            </label>
-            <label class="field">
-              <span>Alamat lengkap</span>
-              <textarea name="alamat" rows="3" maxlength="500" placeholder="Nama jalan, nomor rumah/proyek, patokan lokasi"></textarea>
-            </label>
-          </fieldset>
-        </section>
-
-        <section class="panel">
-          <h2>Pembayaran</h2>
-          <div class="info-bayar">
-            <strong>Bayar di tempat (COD / Tunai)</strong>
-            <span>Pembayaran dilakukan saat barang diterima atau diambil di toko.</span>
-          </div>
-        </section>
-      </div>
-
-      <aside class="panel-ringkas checkout-kanan">
-        <h2>Ringkasan Pesanan</h2>
-        <ul id="ringkasan"></ul>
-        <p class="baris-ringkas">Ongkos kirim <span id="ongkir">-</span></p>
-        <p class="total">Total <span id="total">-</span></p>
-        <p id="pesan" role="status"></p>
-        <button disabled>Konfirmasi Pesanan</button>
-      </aside>
-    </form>
+  <main class="section">
+    <div class="container" id="checkoutContainer">
+      <div class="loading-box"><span class="loader"></span><span>Menyiapkan halaman checkout...</span></div>
+    </div>
   </main>
 
   <footer class="footer">
-    <div class="footer-inner">
-      <div>
-        <div class="footer-brand">Toko Bangunan</div>
-        <p>Penyedia material dan perkakas bangunan tepercaya untuk kebutuhan rumah hingga proyek.</p>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>BangunMart</h4>
+          <p style="font-size:0.88rem;max-width:340px;color:rgba(252,251,248,0.72);">
+            Platform belanja material dan kebutuhan konstruksi terintegrasi langsung dengan stok toko, tarif ongkir area, dan pelacakan pesanan real-time.
+          </p>
+        </div>
+        <div>
+          <h4>Menu Toko</h4>
+          <ul>
+            <li><a href="katalog.html">Katalog Material</a></li>
+            <li><a href="pengiriman.html">Info Pickup &amp; Tarif Ongkir</a></li>
+            <li><a href="keranjang.html">Keranjang Belanja</a></li>
+            <li><a href="pesanan.html">Riwayat Pesanan</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Akun</h4>
+          <ul>
+            <li><a href="login.html">Masuk</a></li>
+            <li><a href="register.html">Daftar Pelanggan</a></li>
+            <li><a href="profil.html">Profil Saya</a></li>
+          </ul>
+        </div>
       </div>
-      <div>
-        <h4>Navigasi</h4>
-        <a href="index.html">Katalog</a>
-        <a href="keranjang.html">Keranjang</a>
-        <a href="pesanan.html">Pesanan Saya</a>
+      <div class="footer-bottom">
+        <span>&copy; 2026 BangunMart. Seluruh data berasal langsung dari database MySQL.</span>
+        <span>Backend Spring Boot :8081 &middot; PHP Proxy API</span>
       </div>
-    </div>
-    <div class="footer-bottom">
-      &copy; 2026 Toko Bangunan. Seluruh hak cipta dilindungi.
     </div>
   </footer>
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
 
-  <script src="app.js"></script>
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/transaction.js"></script>
 </body>
 </html>

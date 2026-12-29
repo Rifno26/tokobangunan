@@ -1,30 +1,24 @@
 <?php
-require __DIR__ . '/helper.php';
-$userId = wajib_login();
-$metode = $_SERVER['REQUEST_METHOD'];
+declare(strict_types=1);
+require_once __DIR__ . '/config.php';
 
-if ($metode === 'GET') {
-    teruskan(...panggil_java('/internal/cart?userId=' . $userId, null, 'GET'));
-}
+$method = bm_require_method(['GET', 'POST', 'PUT', 'DELETE']);
 
-$input = ambil_input(['POST', 'PUT', 'DELETE']);
-$id = angka($_GET['id'] ?? null, 1, 2147483647);
-if ($metode !== 'POST' && $id === null) {
-    kirim(422, ['pesan' => 'Barang di keranjang tidak dikenali.']);
-}
-if ($metode === 'DELETE') {
-    teruskan(...panggil_java("/internal/cart/$id?userId=$userId", null, 'DELETE'));
+if ($method === 'GET') {
+    bm_proxy_passthrough('GET', '/api/cart', null, null, true);
 }
 
-$jumlah = angka($input['jumlah'] ?? null, 1, 1000000);
-if ($jumlah === null) {
-    kirim(422, ['pesan' => 'Jumlah minimal 1.']);
+if ($method === 'POST') {
+    bm_proxy_passthrough('POST', '/api/cart', null, bm_read_raw_body(), true);
 }
-if ($metode === 'PUT') {
-    teruskan(...panggil_java("/internal/cart/$id", ['userId' => $userId, 'jumlah' => $jumlah], 'PUT'));
+
+if ($method === 'PUT') {
+    $id = bm_require_positive_id($_GET['id'] ?? null, 'ID item keranjang');
+    bm_proxy_passthrough('PUT', '/api/cart/' . $id, null, bm_read_raw_body(), true);
 }
-$productId = angka($input['product_id'] ?? null, 1, 2147483647);
-if ($productId === null) {
-    kirim(422, ['pesan' => 'Barang tidak dikenali.']);
+
+if (isset($_GET['id']) && $_GET['id'] !== '') {
+    $id = bm_require_positive_id($_GET['id'], 'ID item keranjang');
+    bm_proxy_passthrough('DELETE', '/api/cart/' . $id, null, null, true);
 }
-teruskan(...panggil_java('/internal/cart', ['userId' => $userId, 'productId' => $productId, 'jumlah' => $jumlah]));
+bm_proxy_passthrough('DELETE', '/api/cart', null, null, true);
